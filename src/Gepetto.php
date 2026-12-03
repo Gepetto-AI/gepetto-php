@@ -196,6 +196,16 @@ final class Gepetto
     }
 
     /**
+     * Deletes the images of a finished job (photo, mask, result, and the photo of an upload it came from) and what was
+     * sent with it. The job stays, in status 'deleted', with its tool, price and dates. A running job: 'job_running'.
+     */
+    public function deleteJob(string $id): Job
+    {
+        $response = $this->send('DELETE', '/job/' . rawurlencode($id), null, null, microtime(true) + $this->timeout);
+        return Job::fromArray($this->json($response));
+    }
+
+    /**
      * Waits for a job started with a webhook, or after a timeout. Returns it once its image is ready.
      *
      * @param float|null $timeout Seconds (by default the client's).
@@ -411,7 +421,8 @@ final class Gepetto
         float $deadline,
         bool $retryConnection = false,
     ): array {
-        $retryable = $method === 'GET' || $idempotencyKey !== null;
+        // GET and DELETE are safe to repeat; a POST only with an idempotency key
+        $retryable = $method === 'GET' || $method === 'DELETE' || $idempotencyKey !== null;
 
         $headers = [
             'Authorization: Bearer ' . $this->apiKey,

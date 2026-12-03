@@ -168,6 +168,7 @@ if ($job->isSuccess()) {
 
 ```php
 $gepetto->getJob($id);                 // a job, finished or not
+$gepetto->deleteJob($id);              // deletes its images and what was sent with it; the job stays, in status 'deleted'
 $gepetto->waitForJob($id);             // waits for a job started with a webhook
 $gepetto->listJobs(['status' => 'error', 'limit' => 10]);
 $gepetto->account();                   // key type, test renders used, webhook secret

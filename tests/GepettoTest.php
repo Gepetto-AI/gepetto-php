@@ -219,6 +219,17 @@ final class GepettoTest extends TestCase
         $this->assertSame('job_9', json_decode($this->requests[0]['body'], true)['jobId']);
     }
 
+    public function testDeleteJob_SendsADelete(): void
+    {
+        $gepetto = $this->client([['status' => 200, 'body' => self::job('deleted')]]);
+
+        $job = $gepetto->deleteJob('job_1');
+
+        $this->assertSame('deleted', $job->status);
+        $this->assertSame('DELETE', $this->requests[0]['method']);
+        $this->assertStringEndsWith('/v2/job/job_1', $this->requests[0]['url']);
+    }
+
     public function testListJobs_ReturnsJobs(): void
     {
         $gepetto = $this->client([['status' => 200, 'body' => [self::job('success', 'https://img/o.jpg')]]]);

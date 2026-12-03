@@ -11,7 +11,7 @@ final readonly class Job
 {
     public function __construct(
         public string $id,
-        /** `pending`, `processing`, `success` or `error`. */
+        /** `pending`, `processing`, `success`, `error`, or `deleted` (deleteJob()). */
         public string $status,
         /** `declutter`, `furnish`, `sunshine`, `creative-redesign`, `surfaces`, `enhance`, `upscale`, `camera-move` or `transition`. */
         public string $tool,
